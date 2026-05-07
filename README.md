@@ -1,3 +1,5 @@
+# MedSignal AI
+
 MedSignal AI is a full-stack healthcare monitoring prototype for detecting early patient-reported safety risks from social media and online communities. It transforms unstructured patient narratives into explainable risk signals, masks sensitive data, and supports operational review through cases, audit events, and scheduled monitoring runs.
 
 ## Current project status

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedSignal AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loginView" class="login-screen">
+    <section class="login-card">
+      <div class="login-copy">
+        <p class="eyebrow">Patient Safety Intelligence</p>
+        <h1>MedSignal AI</h1>
+        <p class="lead">Detect patient-reported health risks earlier, explain why they matter, and move them into action.</p>
+        <div class="demo-box">
+          <strong>Demo accounts</strong>
+          <div id="demoUsers" class="demo-users"></div>
+        </div>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div>
+          <p class="eyebrow">Sign In</p>
+          <h2>Welcome back</h2>
+        </div>
+        <label>
+          Email
+          <input type="email" id="loginEmail" placeholder="safety.lead@medsignal.ai">
+        </label>
+        <label>
+          Password
+          <input type="password" id="loginPassword" placeholder="demo123">
+        </label>
+        <button type="submit" class="primary-button full-width">Login</button>
+        <button type="button" id="showRegisterBtn" class="ghost-button full-width">Create New Account</button>
+        <p class="muted" id="loginMessage">Use a demo account to continue.</p>
+      </form>
+
+      <form id="registerForm" class="login-form hidden">
+        <div>
+          <p class="eyebrow">Create Account</p>
+          <h2>Set up your access</h2>
+        </div>
+        <label>
+          Full name
+          <input type="text" id="registerName" placeholder="Your name">
+        </label>
+        <label>
+          Email
+          <input type="email" id="registerEmail" placeholder="you@example.com">
+        </label>
+        <label>
+          Password
+          <input type="password" id="registerPassword" placeholder="At least 4 characters">
+        </label>
+        <label>
+          Role
+          <select id="registerRole">
+            <option value="analyst">Analyst</option>
+            <option value="reviewer">Clinical Reviewer</option>
+            <option value="safety_lead">Safety Lead</option>
+          </select>
+        </label>
+        <label>
+          Job title
+          <input type="text" id="registerTitle" placeholder="Safety Team Member">
+        </label>
+        <button type="submit" class="primary-button full-width">Create Account</button>
+        <button type="button" id="showLoginBtn" class="ghost-button full-width">Back To Login</button>
+        <p class="muted" id="registerMessage">Create an account to sign in with your own email.</p>
+      </form>
+    </section>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="app-sidebar">
+      <div class="brand-row">
+        <div class="brand-mark">M</div>
+        <div>
+          <p class="eyebrow">Patient Safety Intelligence</p>
+          <h1>MedSignal AI</h1>
+        </div>
+      </div>
+
+      <div class="user-card">
+        <p class="eyebrow">Signed In</p>
+        <strong id="userName">User</strong>
+        <p id="userRole" class="muted">Role</p>
+        <button id="logoutBtn" class="ghost-button full-width">Logout</button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-button is-active" data-view="overview">Overview</button>
+        <button class="nav-button" data-view="projects">Projects</button>
+        <button class="nav-button" data-view="cases">Cases</button>
+        <button class="nav-button" data-view="activity">Activity</button>
+      </nav>
+
+      <div class="sidebar-note">
+        <p class="eyebrow">Selected Project</p>
+        <strong id="sidebarProjectName">No active project</strong>
+        <p id="sidebarProjectMeta" class="muted">Choose a project from Projects.</p>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="top-header">
+        <div>
+          <p class="eyebrow">Workspace</p>
+          <h2 id="pageTitle">Overview</h2>
+          <p id="pageSubtitle" class="muted">View the latest scan summary and critical alerts.</p>
+        </div>
+        <div class="top-actions" id="globalActions">
+          <button id="seedProjectsBtn" class="secondary-button">Load Demo Projects</button>
+          <button id="globalScanBtn" class="secondary-button">Run Global Scan</button>
+          <button id="tickSchedulerBtn" class="secondary-button">Run Scheduler Tick</button>
+        </div>
+      </header>
+
+      <div class="notice-bar" id="appNotice">Loading dashboard...</div>
+
+      <section id="overviewView" class="page-view">
+        <div class="overview-top">
+          <article class="hero-panel">
+            <div>
+              <p class="eyebrow">Current Program</p>
+              <h3 id="activeProjectName">No active project</h3>
+              <p id="activeProjectDescription" class="muted">Create or select a project from the Projects screen.</p>
+              <div class="hero-actions">
+                <button id="scanActiveBtn" class="primary-button">Run Active Scan</button>
+                <button id="createCaseBtn" class="ghost-button">Create Case From Top Alert</button>
+                <button id="exportReportBtn" class="ghost-button">Export Report</button>
+              </div>
+            </div>
+            <div class="risk-panel">
+              <span>Risk Index</span>
+              <strong id="riskIndexValue">18</strong>
+              <small id="trendDirection">Stable</small>
+            </div>
+          </article>
+
+          <article class="summary-panel">
+            <p class="eyebrow">Program Snapshot</p>
+            <div class="stats-grid" id="heroStats"></div>
+            <div class="scheduler-meta" id="schedulerStatus"></div>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Metrics</p>
+                <h3>Signal Health</h3>
+              </div>
+            </div>
+            <div class="metric-grid" id="metricsGrid"></div>
+            <div class="trend-chart" id="trendChart"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Critical Alerts</p>
+                <h3>What Needs Attention</h3>
+              </div>
+            </div>
+            <div class="stack-list" id="alertList"></div>
+          </article>
+
+          <article class="panel wide">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Source Evidence</p>
+                <h3>Masked Traceability</h3>
+              </div>
+            </div>
+            <div class="stack-list" id="sourceFeed"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="projectsView" class="page-view hidden">
+        <div class="projects-layout">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Projects</p>
+                <h3>Monitoring Programs</h3>
+              </div>
+            </div>
+            <div id="projectList" class="stack-list"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">New Project</p>
+                <h3>Create Program</h3>
+              </div>
+              <button id="createProjectBtn" class="primary-button">Save Project</button>
+            </div>
+            <form id="projectForm" class="project-form">
+              <label>
+                Project name
+                <input type="text" id="projectName" placeholder="Glucose Safety Watch">
+              </label>
+              <label>
+                Description
+                <textarea id="projectDescription" placeholder="Track emerging confusion and neuropathy concerns around a treatment line."></textarea>
+              </label>
+              <label>
+                Keywords
+                <input type="text" id="projectKeywords" placeholder="Glucora, tingling, confusion">
+              </label>
+              <label>
+                Sources
+                <select id="projectSources" multiple size="4">
+                  <option value="Reddit">Reddit</option>
+                  <option value="X">X</option>
+                  <option value="Patient Forum">Patient Forum</option>
+                  <option value="Caregiver Board">Caregiver Board</option>
+                </select>
+              </label>
+              <label>
+                Ingestion frequency
+                <select id="projectFrequency">
+                  <option value="Real-time">Real-time</option>
+                  <option value="Daily">Daily</option>
+                  <option value="Weekly">Weekly</option>
+                </select>
+              </label>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section id="casesView" class="page-view hidden">
+        <div class="content-grid single-column">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Cases</p>
+                <h3>Review And Escalation Queue</h3>
+              </div>
+            </div>
+            <div id="caseList" class="stack-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="activityView" class="page-view hidden">
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Audit Trail</p>
+                <h3>Recent Activity</h3>
+              </div>
+            </div>
+            <div id="auditList" class="stack-list"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Pipeline</p>
+                <h3>How Signals Are Formed</h3>
+              </div>
+            </div>
+            <div id="pipelineSteps" class="stack-list"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="projectCardTemplate">
+    <article class="project-card">
+      <div class="card-top">
+        <div>
+          <h4 class="project-title"></h4>
+          <p class="project-meta muted"></p>
+        </div>
+        <span class="status-pill project-status"></span>
+      </div>
+      <p class="project-description muted"></p>
+      <div class="tag-row project-tags"></div>
+      <p class="project-time muted"></p>
+      <div class="card-actions">
+        <button class="secondary-button compact project-open">Open</button>
+        <button class="ghost-button compact project-scan">Scan</button>
+        <button class="danger-button compact project-delete">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
